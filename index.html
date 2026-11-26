@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f8f7f2"><meta name="description" content="홍영기 형법 총론과 각론. 사기죄부터 무고죄까지 본문, 판례, 각주를 읽는 개인 서재.">
+  <title>형법 읽기 · 사기죄부터 무고죄까지</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=case-display-20261123">
+</head>
+<body>
+<svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v15c3-1 6-1 9 1m0-15c3-2 6-2 9-1v15c-3-1-6-1-9 1V6Z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></symbol>
+<symbol id="i-mark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4V3Z"/></symbol>
+<symbol id="i-type" viewBox="0 0 24 24"><path d="m3 19 6-15 6 15M5 14h8m3 5 4-10 4 10m-7-3h6"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="m5 14 7-7 7 7"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1"/><path d="m3 17 5-5 4 4 4-6 5 7"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></symbol>
+</defs></svg>
+<a href="#reading" class="skip">본문으로 건너뛰기</a>
+<div id="shade" class="shade" hidden></div>
+<aside id="sidebar" class="sidebar" aria-label="단원 목차">
+  <div class="brand"><span class="brand-icon"><svg><use href="#i-book"/></svg></span><div><strong>형법 읽기</strong><span>홍영기 · 총론과 각론</span></div><button class="icon-btn mobile-only" id="closeMenu" aria-label="목차 닫기"><svg><use href="#i-close"/></svg></button></div>
+  <div class="library-tag"><span>나의 법학 서재</span><span>제3판</span></div>
+  <button id="openSearchSide" class="search-launch"><svg><use href="#i-search"/></svg><span>책 전체에서 검색</span><kbd>/</kbd></button>
+  <div class="side-tabs"><button class="selected" id="contentsTab">목차 <small>40</small></button><button id="bookmarksBtn">책갈피 <small id="marksCount">0</small></button></div>
+  <div id="chapterList" class="chapter-list"><p class="loading">목차를 불러오고 있습니다.</p></div>
+  <div class="side-bottom"><div class="overall-label"><span>나의 읽기 기록</span><b id="readCount">0 / 40</b></div><div class="overall-track"><span id="overallBar"></span></div><button id="aboutBtn" class="about"><svg><use href="#i-info"/></svg>이 서재에 대하여</button></div>
+</aside>
+<div class="workspace">
+  <header class="topbar"><div class="top-left"><button id="menuBtn" class="icon-btn mobile-only" aria-label="목차 열기" aria-expanded="false"><svg><use href="#i-menu"/></svg></button><span class="top-book desktop-only">형법 총론과 각론</span><span class="top-separator desktop-only">/</span><button id="crumb" class="crumb" title="목차 열기">사기죄</button></div><div class="top-actions"><button id="searchBtn" class="icon-btn" aria-label="본문 검색"><svg><use href="#i-search"/></svg></button><button id="settingsBtn" class="icon-btn" aria-label="읽기 설정"><svg><use href="#i-type"/></svg></button><span class="action-divider"></span><button id="markBtn" class="icon-btn" aria-label="현재 페이지 책갈피"><svg><use href="#i-mark"/></svg></button></div></header>
+  <div class="reading-progress"><span id="progressBar"></span></div>
+  <div class="reading-layout">
+    <main id="reading" tabindex="-1">
+      <div class="chapter-header"><div class="eyebrow"><span id="groupName">개인적 법익 · 재산죄</span><span class="chapter-number" id="chapterNumber">CHAPTER 80</span></div><h1 id="chapterTitle">사기죄</h1><p class="chapter-meta"><span id="pageRange">책 389–406쪽</span><span class="meta-dot">·</span><span id="readingTime"></span><span class="meta-dot">·</span><span>본문과 수록 판례</span></p>
+      <div class="reader-controls"><div class="view-tabs" role="tablist" aria-label="보기 방식"><button class="active" id="textView" role="tab" aria-selected="true" aria-controls="content"><svg><use href="#i-book"/></svg>텍스트</button><button id="scanView" role="tab" aria-selected="false" aria-controls="content" tabindex="-1"><svg><use href="#i-image"/></svg>책 원본</button><button id="summaryView" role="tab" aria-selected="false" aria-controls="content" tabindex="-1">요약 보기</button></div><button class="page-jump" id="pageJumpBtn">쪽수로 이동 <span>↗</span></button></div></div>
+      <section id="lecturePanel" class="lecture-panel" aria-label="수업 필기 설정"><div class="lecture-panel-head"><strong>수업 필기 <small id="lectureEdition"></small></strong><button id="lectureIndexBtn">필기 모아보기 ↗</button></div><p id="lectureScope">복기본을 바탕으로 강조 표시와 보충 설명을 더했습니다.</p><div class="lecture-controls"><label class="lecture-toggle"><input id="lectureEnabled" type="checkbox" checked> 형광펜·코멘트 표시</label><label for="lectureFilter" class="sr-label">표시할 수업 회차</label><select id="lectureFilter"><option value="0">전체 회차</option></select><button id="firstLectureNote">첫 필기로 이동 ↓</button></div><div class="lecture-legend"><span class="focus">수업 강조</span><span class="compare">견해 구분</span><span class="memo">보충 필기</span><span id="lectureCount" role="status"></span></div><p id="lectureLoadError" hidden role="alert">수업 필기를 불러오지 못했습니다. <button id="retryLectures">다시 불러오기</button></p></section>
+      <div id="resumeNotice" class="resume-notice" hidden><span>지난번 읽던 위치에서 이어 읽고 있습니다.</span><button id="restartBtn">처음부터</button></div>
+      <div id="content" class="reader-content" role="tabpanel" aria-labelledby="textView" aria-live="polite"><div class="loading-state"><span class="spinner"></span><p>책장을 펼치고 있습니다.</p></div></div>
+      <div class="chapter-finish" id="chapterFinish" hidden><span class="finish-line"></span><p>여기까지, 한 단원을 읽었습니다.</p><button id="completeBtn" class="complete-btn"><svg><use href="#i-check"/></svg><span>읽음으로 표시</span></button></div>
+      <nav id="chapterNav" class="chapter-nav" aria-label="이전 다음 단원"></nav>
+      <footer class="reading-footer"><span>홍영기, 형법 총론과 각론 · 제3판</span><span>첨부 교재의 본문 · 판례 · 각주</span><button id="sourceNoteBtn">원문 및 OCR 안내</button></footer>
+    </main>
+    <aside class="outline" aria-label="이 단원 안에서"><div class="outline-inner"><span class="outline-label">이 단원 안에서</span><nav id="outlineList"></nav><div class="current-page"><small>지금 읽는 페이지</small><button id="currentPageBtn">389 <span>쪽</span></button><span id="percentLabel">0% 읽는 중</span></div><button id="topBtn" class="back-top"><svg><use href="#i-up"/></svg>맨 위로</button></div></aside>
+  </div>
+  <nav class="mobile-bottom" aria-label="모바일 읽기 이동"><button id="mobilePrev" aria-label="이전 단원"><svg><use href="#i-left"/></svg><span>이전 단원</span></button><button id="mobilePage">389쪽 <span>· 0%</span></button><button id="mobileNext" aria-label="다음 단원"><span>다음 단원</span><svg><use href="#i-right"/></svg></button></nav>
+</div>
+<dialog id="lectureDialog" class="lecture-dialog" aria-labelledby="lectureDialogTitle"><div class="dialog-heading"><h2 id="lectureDialogTitle">수업 필기 모아보기</h2><button class="icon-btn close-dialog" aria-label="수업 필기 닫기"><svg><use href="#i-close"/></svg></button></div><p class="lecture-intro">수업 복기본을 교재와 대조한 학습 필기입니다. 교수님 설명과 판례의 입장이 다른 곳은 구분했습니다.</p><details class="lecture-sources"><summary>회차별 수업 진도</summary><div id="lessonList"></div></details><div class="lecture-list-controls"><label for="lectureListFilter">회차</label><select id="lectureListFilter"><option value="0">전체</option></select><input type="search" id="lectureQuery" placeholder="필기에서 검색" aria-label="수업 필기 검색"></div><p id="lectureListStatus" role="status"></p><div id="lectureNotesList"></div><p class="lecture-disclaimer"><span id="lectureCoverage"></span>복기본을 재구성한 코멘트이며 직접 인용문은 아닙니다. 시험 범위는 교수님이 직접 언급한 대목에 표시했습니다.</p></dialog>
+<dialog id="searchDialog" class="search-dialog"><div class="dialog-heading"><h2>책 전체에서 검색</h2><button class="icon-btn close-dialog" aria-label="검색 닫기"><svg><use href="#i-close"/></svg></button></div><div class="search-field"><svg><use href="#i-search"/></svg><input id="searchInput" type="search" placeholder="개념, 판례번호, 본문으로 검색" autocomplete="off" aria-label="검색어"></div><p id="searchStatus" class="search-status">40개 단원의 본문과 판례, 각주를 함께 검색합니다.</p><div id="searchResults" class="search-results"></div></dialog>
+<dialog id="settingsDialog" class="settings-dialog"><div class="dialog-heading"><h2>읽기 설정</h2><button class="icon-btn close-dialog" aria-label="설정 닫기"><svg><use href="#i-close"/></svg></button></div>
+<label class="case-setting"><input id="showCases" type="checkbox" checked><span>수록 판례(判) 표시<small>체크를 해제하면 기말고사 범위에서 제외된 작은 글씨 판례를 숨깁니다. 본문에 직접 인용된 판례는 계속 표시됩니다.</small></span></label>
+<label class="setting-label">글자 크기 <output id="fontOutput">18px</output></label><div class="size-controls"><button id="fontMinus" aria-label="글자 작게">가 −</button><input type="range" id="fontSize" min="15" max="28" value="18" aria-label="글자 크기"><button id="fontPlus" aria-label="글자 크게">가 +</button></div><label class="setting-label" for="lineHeight">줄 간격 <output id="lineOutput">1.95</output></label><input id="lineHeight" type="range" min="1.5" max="2.4" step="0.05" value="1.95"><span class="setting-label">글꼴</span><div class="segmented" id="fontChoices"><button data-font="sans" class="selected">고딕</button><button data-font="serif">명조</button></div><span class="setting-label">화면 색상</span><div class="theme-choices"><button data-theme="paper" class="theme-paper selected"><span></span>종이</button><button data-theme="light" class="theme-light"><span></span>화이트</button><button data-theme="dark" class="theme-dark"><span></span>야간</button></div><button class="reset-settings" id="resetSettings">기본 설정으로</button></dialog>
+<dialog id="marksDialog" class="marks-dialog"><div class="dialog-heading"><h2>나의 책갈피</h2><button class="icon-btn close-dialog" aria-label="책갈피 닫기"><svg><use href="#i-close"/></svg></button></div><div id="marksList"></div></dialog>
+<dialog id="pageDialog" class="page-dialog"><div class="dialog-heading"><h2>책 쪽수로 이동</h2><button class="icon-btn close-dialog" aria-label="쪽수 이동 닫기"><svg><use href="#i-close"/></svg></button></div><p>교재에 인쇄된 쪽수를 입력하세요.</p><form id="pageForm"><label for="pageInput">쪽수</label><div class="page-input-row"><input id="pageInput" type="number" min="389" max="633" inputmode="numeric" required placeholder="예: 401"><button class="primary-btn" type="submit">이동</button></div><span id="pageError" role="alert"></span></form><small>본문 수록 범위: 389–633쪽<br>506–507쪽은 편 구분 부분으로, 본문은 508쪽에서 이어집니다.</small></dialog>
+<dialog id="aboutDialog" class="about-dialog"><div class="dialog-heading"><h2>책을 읽는 작은 서재</h2><button class="icon-btn close-dialog" aria-label="안내 닫기"><svg><use href="#i-close"/></svg></button></div><p class="about-lead">사기죄부터 무고죄까지.<br>본문의 흐름에 집중할 수 있도록.</p><p>홍영기 &quot;형법 총론과 각론&quot; 제3판(2026)의 첨부 PDF에서 [80] 사기죄부터 [119] 무고죄까지 40개 단원의 본문, 수록 판례, 표준문제와 각주를 재배치했습니다.</p><p>첨부 PDF의 본문 242쪽을 다시 인식한 뒤, 의심되는 사건번호·조문 번호·각주·본문 문자를 원본 확대 이미지와 대조하여 교정했습니다. 문단 안에서 잘못 갈라진 어절과 판례 표시도 정리했습니다. 띄어쓰기를 검토하고 알파벳과 괄호·따옴표 등의 문장부호를 반각으로 통일했습니다. 정확한 문구는 상단의 <strong>책 원본</strong>에서 함께 확인할 수 있습니다. 교재의 법률 내용을 개정하거나 새로 검증한 것은 아닙니다.</p><p>본문은 책 쪽수와 관계없이 단원별로 이어집니다. 각주 번호는 단원 안에서 연속으로 매기고, 각주 내용은 단원 맨 아래에 모았습니다. 본문의 윗첨자 번호를 누르면 각주로, 각주의 ‘본문으로’를 누르면 읽던 곳으로 돌아갑니다. 원본 보기에서는 해당 책 페이지 전체가 표시됩니다.</p><div class="privacy-note"><svg><use href="#i-mark"/></svg><p>책갈피, 읽던 위치, 화면 설정은 현재 브라우저에 자동 저장됩니다. 다른 기기와는 동기화되지 않습니다.</p></div><p>수업 필기는 첨부된 기말 수업 복기본을 교재와 대조해 별도로 덧붙였습니다. 코멘트는 직접 인용이 아닌 학습용 정리이며, 각 코멘트 아래에서 복기 회차와 쪽수를 확인할 수 있습니다. 형광펜과 코멘트를 숨기면 교재 본문만 읽을 수 있습니다.</p><p class="about-credit">출처: 사용자가 첨부한 교재 PDF · 저자 홍영기 · 박영사</p></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="lecture-view.js?v=summaries-20261118-v1" defer></script>
+<script src="reading-view.js?v=case-display-20261123" defer></script>
+<script src="summary-view.js?v=summaries-20261118-v1" defer></script>
+<script src="app.js?v=lectures-9-20261126" defer></script>
+</body></html>
