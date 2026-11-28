@@ -52,3 +52,26 @@ body[data-theme=dark] .summary-kind.case{background:#293c52;color:#b4ceed;border
 .case-setting small { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; line-height: 1.6; font-weight: 400; }
 .omitted-case { display: block; height: 0; }
 .case-reveal { background: var(--case); color: var(--accent); border: 1px solid var(--line); border-radius: 6px; font-size: 14px; padding: 10px 14px; }
+
+.lecture-note.supplement {
+  --note-line: #4f849b;
+  --note-bg: #edf4f7;
+  border: 1px solid var(--note-line);
+  border-inline-start-width: 4px;
+  border-radius: 7px;
+}
+.lecture-highlight.supplement {background: #dcecf1}
+.lecture-legend .supplement:before {background: #5991a6!important}
+.lecture-list-item.supplement {border-left-color: #4f849b}
+.lecture-note.memorize {--note-line: #c27436; --note-bg: #fcf1e4}
+.lecture-highlight.memorize {
+  background: #ffdfa6;
+  box-shadow: inset 0 -2px #b16b29;
+  font-weight: 650;
+}
+.lecture-legend .memorize:before {background: #cd8640!important}
+.lecture-list-item.memorize {border-left-color: #c27436}
+body[data-theme="dark"] .lecture-note.supplement {--note-line: #739daa; --note-bg: #22383e}
+body[data-theme="dark"] .lecture-note.memorize {--note-line: #dca369; --note-bg: #3d3024}
+body[data-theme="dark"] .lecture-highlight.supplement {background: #314e57; color: #f1f7f9}
+body[data-theme="dark"] .lecture-highlight.memorize {background: #654b29; color: #fff5db; box-shadow: inset 0 -2px #e4b679}

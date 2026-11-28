@@ -25,7 +25,7 @@ function applySettings(){
  persist();
 }
 applySettings();
-async function fetchJSON(path){const r=await fetch(path+(path.startsWith('data/lecture')?'?v=lectures-9-20261126':'?v=summaries-20261118-v1'),{cache:'no-cache'});if(!r.ok)throw Error('파일을 불러오지 못했습니다.');return r.json()}
+async function fetchJSON(path){const r=await fetch(path+'?v=notes-20261128',{cache:'no-cache'});if(!r.ok)throw Error('파일을 불러오지 못했습니다.');return r.json()}
 async function getChapter(id){if(cache.has(id))return cache.get(id);const c=await fetchJSON(`data/${id}.json`);cache.set(id,c);return c}
 function renderSidebar(){
  const groups=['재산죄','사회적 법익','국가적 법익'];
@@ -45,7 +45,7 @@ function renderContent(){
  for(const mode of ['text','scan','summary']){const b=$(mode+'View');b.classList.toggle('active',view===mode);b.setAttribute('aria-selected',view===mode);b.tabIndex=view===mode?0:-1}
  $('content').setAttribute('aria-labelledby',view+'View');$('content').classList.toggle('is-summary',view==='summary');$('lecturePanel').hidden=view==='summary';
  $('readingTime').textContent=view==='summary'?`요약 약 ${SummaryView.stats(summaryCache.get(current)).minutes}분`:`약 ${chapter.minutes}분`;
- $('content').innerHTML=view==='summary'?SummaryView.render(summaryCache.get(current)):view==='text'?ReadingView.render(chapter,highlight,LectureView.options(visibleLectureNotes()),state.settings.showCases):'<div class="scan-help">교재의 실제 페이지입니다. 이미지를 누르면 크게 열어 확대할 수 있습니다. 여러 단원이 함께 실린 쪽은 페이지 전체를 표시합니다.</div>'+chapter.pages.map(p=>`<section class="page-section" id="page-${p.book}" data-page="${p.book}"><div class="page-label"><span class="page-label-left">책 ${p.book}쪽</span><button data-source="${p.book}" aria-label="책 ${p.book}쪽 텍스트 보기">${icon('book')}텍스트 보기</button></div><a href="${p.image}" target="_blank" rel="noopener" aria-label="책 ${p.book}쪽 원본 이미지 확대"><img class="source-scan" src="${p.image}" width="1600" height="2430" loading="lazy" decoding="async" alt="홍영기 형법 총론과 각론, 책 ${p.book}쪽 원본"></a><a class="scan-link" href="${p.image}" target="_blank" rel="noopener">크게 보기 ↗</a></section>`).join('');
+ $('content').innerHTML=view==='summary'?SummaryView.render(summaryCache.get(current)):view==='text'?ReadingView.render(chapter,highlight,LectureView.options(visibleLectureNotes(),lectureMeta?.lessons),state.settings.showCases):'<div class="scan-help">교재의 실제 페이지입니다. 이미지를 누르면 크게 열어 확대할 수 있습니다. 여러 단원이 함께 실린 쪽은 페이지 전체를 표시합니다.</div>'+chapter.pages.map(p=>`<section class="page-section" id="page-${p.book}" data-page="${p.book}"><div class="page-label"><span class="page-label-left">책 ${p.book}쪽</span><button data-source="${p.book}" aria-label="책 ${p.book}쪽 텍스트 보기">${icon('book')}텍스트 보기</button></div><a href="${p.image}" target="_blank" rel="noopener" aria-label="책 ${p.book}쪽 원본 이미지 확대"><img class="source-scan" src="${p.image}" width="1600" height="2430" loading="lazy" decoding="async" alt="홍영기 형법 총론과 각론, 책 ${p.book}쪽 원본"></a><a class="scan-link" href="${p.image}" target="_blank" rel="noopener">크게 보기 ↗</a></section>`).join('');
  $('content').querySelectorAll('[data-summary-source]').forEach(a=>a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();const [page,block]=a.dataset.summarySource.split(':').map(Number);history.replaceState(null,'',route(current,{section:Number(a.closest('[data-summary-section]').dataset.summarySection)}));navigate(current,{view:'text',page,block})});
  $('content').querySelectorAll('[data-summary-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();jumpSummary(Number(a.dataset.summaryJump))});
  const noteReturns=new Map();
@@ -277,11 +277,11 @@ async function showLectureNote(id){
 }
 function renderLectureList(){
  const lesson=Number($('lectureListFilter').value),q=$('lectureQuery').value.trim().toLocaleLowerCase();
- const notes=lectureNotes.filter(n=>(!lesson||n.lesson===lesson)&&(!q||[n.title,n.body,n.quote].join(' ').toLocaleLowerCase().includes(q)));
+ const notes=lectureNotes.filter(n=>(!lesson||n.lesson===lesson)&&(!q||[LectureView.labels[n.kind],n.title,n.body,n.quote].join(' ').toLocaleLowerCase().includes(q)));
  $('lectureListStatus').textContent=lectureReady?`${notes.length}개 필기`:'필기를 불러오지 못했습니다. 창을 닫고 다시 불러오기를 눌러 주세요.';
  $('lectureNotesList').innerHTML=notes.length?notes.map(n=>`<button class="lecture-list-item ${n.kind}" data-open-note="${n.id}"><small>${n.lesson}회차 · 교재 ${n.book}쪽 · ${LectureView.labels[n.kind]}</small><strong>${esc(n.title)}</strong><span>${esc(n.body)}</span><em>본문에서 읽기 ↗</em></button>`).join(''):'<p class="empty-state">표시할 필기가 없습니다.</p>';
  $('lectureNotesList').querySelectorAll('[data-open-note]').forEach(b=>b.onclick=()=>showLectureNote(b.dataset.openNote));
- $('lessonList').innerHTML=(lectureMeta?.lessons||[]).map(l=>`<article><strong>${l.id}회차 · ${l.date}</strong><p>${esc(l.scope)}</p><button data-lesson-start="${l.id}">진도 시작으로 이동</button></article>`).join('');
+ $('lessonList').innerHTML=(lectureMeta?.lessons||[]).map(l=>`<article><strong>${l.id}회차 · ${l.date}</strong><p>${esc(l.scope)}</p><button data-lesson-start="${l.id}">진도 시작으로 이동</button>${l.url?`<a href="${esc(l.url)}" target="_blank" rel="noopener">복기 원문 (${l.pages}쪽)</a>`:''}</article>`).join('');
  $('lessonList').querySelectorAll('[data-lesson-start]').forEach(b=>b.onclick=()=>{const l=lectureMeta.lessons.find(l=>l.id===Number(b.dataset.lessonStart));$('lectureDialog').close();state.annotations.enabled=true;state.annotations.lesson=l.id;persist();navigate(l.start.chapter,{page:l.start.book,block:l.start.block,view:'text'})});
 }
 $('lectureEnabled').onchange=e=>{state.annotations.enabled=e.target.checked;refreshLectures()};
