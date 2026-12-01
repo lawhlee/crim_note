@@ -25,7 +25,7 @@ function applySettings(){
  persist();
 }
 applySettings();
-async function fetchJSON(path){const r=await fetch(path+'?v=notes-20261128',{cache:'no-cache'});if(!r.ok)throw Error('파일을 불러오지 못했습니다.');return r.json()}
+async function fetchJSON(path){const r=await fetch(path+'?v=notes-20261201',{cache:'no-cache'});if(!r.ok)throw Error('파일을 불러오지 못했습니다.');return r.json()}
 async function getChapter(id){if(cache.has(id))return cache.get(id);const c=await fetchJSON(`data/${id}.json`);cache.set(id,c);return c}
 function renderSidebar(){
  const groups=['재산죄','사회적 법익','국가적 법익'];
@@ -281,7 +281,7 @@ function renderLectureList(){
  $('lectureListStatus').textContent=lectureReady?`${notes.length}개 필기`:'필기를 불러오지 못했습니다. 창을 닫고 다시 불러오기를 눌러 주세요.';
  $('lectureNotesList').innerHTML=notes.length?notes.map(n=>`<button class="lecture-list-item ${n.kind}" data-open-note="${n.id}"><small>${n.lesson}회차 · 교재 ${n.book}쪽 · ${LectureView.labels[n.kind]}</small><strong>${esc(n.title)}</strong><span>${esc(n.body)}</span><em>본문에서 읽기 ↗</em></button>`).join(''):'<p class="empty-state">표시할 필기가 없습니다.</p>';
  $('lectureNotesList').querySelectorAll('[data-open-note]').forEach(b=>b.onclick=()=>showLectureNote(b.dataset.openNote));
- $('lessonList').innerHTML=(lectureMeta?.lessons||[]).map(l=>`<article><strong>${l.id}회차 · ${l.date}</strong><p>${esc(l.scope)}</p><button data-lesson-start="${l.id}">진도 시작으로 이동</button>${l.url?`<a href="${esc(l.url)}" target="_blank" rel="noopener">복기 원문 (${l.pages}쪽)</a>`:''}</article>`).join('');
+ $('lessonList').innerHTML=(lectureMeta?.lessons||[]).map(l=>`<article><strong>${l.id}회차 · ${l.date}</strong><p>${esc(l.scope)}</p>${l.examNote?`<p><strong>기말고사 안내</strong> · ${esc(l.examSource)}<br>${esc(l.examNote)}</p>`: ''}<button data-lesson-start="${l.id}">진도 시작으로 이동</button>${l.url?`<a href="${esc(l.url)}" target="_blank" rel="noopener">복기 원문 (${l.pages}쪽)</a>`:''}</article>`).join('');
  $('lessonList').querySelectorAll('[data-lesson-start]').forEach(b=>b.onclick=()=>{const l=lectureMeta.lessons.find(l=>l.id===Number(b.dataset.lessonStart));$('lectureDialog').close();state.annotations.enabled=true;state.annotations.lesson=l.id;persist();navigate(l.start.chapter,{page:l.start.book,block:l.start.block,view:'text'})});
 }
 $('lectureEnabled').onchange=e=>{state.annotations.enabled=e.target.checked;refreshLectures()};
